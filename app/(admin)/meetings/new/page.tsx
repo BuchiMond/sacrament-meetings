@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import MeetingForm from "@/components/MeetingForm";
+import { createMeeting } from "@/lib/actions";
 
 export const metadata: Metadata = {
     title: "Create Meeting",
@@ -8,13 +10,14 @@ export const metadata: Metadata = {
 export default function NewMeetingPage() {
     return (
         <main className="py-6">
-            <h1 className="text-3xl font-semibold">Create Meeting — Coming in Week 04</h1>
             <Link
                 href="/meetings"
-                className="mt-4 inline-block font-semibold text-brand underline underline-offset-4"
+                className="font-semibold text-brand underline underline-offset-4"
             >
                 &larr; Back to all meetings
             </Link>
+            <h1 className="mt-4 text-3xl font-semibold">Create Meeting</h1>
+            <MeetingForm action={createMeeting} submitLabel="Create meeting" />
         </main>
     );
 }

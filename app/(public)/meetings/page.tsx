@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import MeetingCard from "@/components/MeetingCard";
 import MeetingSearch from "@/components/MeetingSearch";
@@ -59,7 +60,15 @@ async function MeetingResults({
 export default function MeetingsPage(props: PageProps<"/meetings">) {
   return (
     <main className="py-6">
-      <h1 className="text-3xl font-semibold">All Meetings</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-semibold">All Meetings</h1>
+        <Link
+          href="/meetings/new"
+          className="rounded-md bg-brand px-4 py-2 font-semibold text-brand-contrast"
+        >
+          Create meeting
+        </Link>
+      </div>
       <p className="mb-6 mt-2 text-muted">Newest first. Select a meeting to see its full program.</p>
       <Suspense fallback={<div className="mb-6 h-12" aria-hidden="true" />}>
         <MeetingSearch />

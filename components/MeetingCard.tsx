@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DeleteMeetingButton from "@/components/DeleteMeetingButton";
 import { formatMeetingDate, meetingTypeLabels } from "@/lib/format";
 import type { SacramentMeeting } from "@/lib/types";
 
@@ -34,13 +35,23 @@ export default function MeetingCard({ meeting }: MeetingCardProps) {
         <dt className="text-muted">Sacrament</dt>
         <dd>{hasSacrament ? "Yes" : "No"}</dd>
       </dl>
-      <Link
-        href={`/meetings/${meeting.id}`}
-        className="mt-4 inline-block text-sm font-semibold text-brand underline underline-offset-4"
-        aria-label={`View program for ${formatMeetingDate(meeting.date)}`}
-      >
-        View program &rarr;
-      </Link>
+      <div className="mt-4 flex flex-wrap items-center gap-4">
+        <Link
+          href={`/meetings/${meeting.id}`}
+          className="text-sm font-semibold text-brand underline underline-offset-4"
+          aria-label={`View program for ${formatMeetingDate(meeting.date)}`}
+        >
+          View program &rarr;
+        </Link>
+        <Link
+          href={`/meetings/${meeting.id}/edit`}
+          className="text-sm font-semibold text-brand underline underline-offset-4"
+          aria-label={`Edit meeting for ${formatMeetingDate(meeting.date)}`}
+        >
+          Edit
+        </Link>
+        <DeleteMeetingButton id={meeting.id} dateLabel={formatMeetingDate(meeting.date)} />
+      </div>
     </article>
   );
 }
