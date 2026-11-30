@@ -15,13 +15,28 @@ const lora = Lora({
   subsets: ["latin"],
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Sacrament Meeting Planner",
     template: "%s | Sacrament Meeting Planner",
   },
   description:
     "Plan, review, and print sacrament meeting programs for your ward or branch.",
+  openGraph: {
+    title: "Sacrament Meeting Planner",
+    description:
+      "Plan, review, and print sacrament meeting programs for your ward or branch.",
+    siteName: "Sacrament Meeting Planner",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

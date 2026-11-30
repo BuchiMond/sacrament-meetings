@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Sacrament Meeting Planner | Home",
+  },
+  description:
+    "Plan each Sunday's program, review past agendas, and print a clean copy for the stand.",
+};
 
 export default function Home() {
   return (

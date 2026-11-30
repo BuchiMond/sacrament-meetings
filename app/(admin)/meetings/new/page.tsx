@@ -5,6 +5,8 @@ import { createMeeting } from "@/lib/actions";
 
 export const metadata: Metadata = {
     title: "Create Meeting",
+    description: "Leaders can plan a new sacrament meeting program.",
+    robots: { index: false, follow: false },
 };
 
 export default function NewMeetingPage() {

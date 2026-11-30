@@ -1,4 +1,7 @@
 import { connection } from "next/server";
+import { auth } from "@/lib/auth";
+import { logout } from "@/lib/auth-actions";
+import Link from "next/link";
 import NavLinks from "./NavLinks";
 
 export const WARD_NAME = "Lagos Ikeja Ward";
@@ -6,6 +9,7 @@ export const WARD_NAME = "Lagos Ikeja Ward";
 export default async function Header() {
   // The current date changes per request, so wait for a real request first.
   await connection();
+  const session = await auth();
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     year: "numeric",
@@ -20,7 +24,26 @@ export default async function Header() {
           <p className="font-serif text-xl font-semibold">{WARD_NAME}</p>
           <p className="text-sm text-blue-100">{today}</p>
         </div>
-        <NavLinks />
+        <div className="flex flex-wrap items-center gap-3">
+          <NavLinks />
+          {session ? (
+            <form action={logout}>
+              <button
+                type="submit"
+                className="rounded-md border border-white px-3 py-2 text-sm font-semibold text-white hover:bg-white/15"
+              >
+                Sign out
+              </button>
+            </form>
+          ) : (
+            <Link
+              href="/login"
+              className="rounded-md border border-white px-3 py-2 text-sm font-semibold text-white hover:bg-white/15"
+            >
+              Leader login
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );

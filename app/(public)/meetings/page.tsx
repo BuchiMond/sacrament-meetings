@@ -8,6 +8,8 @@ import { getMeetings, getMeetingsTotalPages } from "@/lib/meetings-db";
 
 export const metadata: Metadata = {
   title: "All Meetings",
+  description:
+    "Browse and search every planned sacrament meeting, newest first, with hymns, speakers, and ward business.",
 };
 
 function firstValue(value: string | string[] | undefined): string {

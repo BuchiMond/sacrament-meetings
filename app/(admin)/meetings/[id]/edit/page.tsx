@@ -8,6 +8,8 @@ import { getMeetingById, parseMeetingId } from "@/lib/meetings-db";
 
 export const metadata: Metadata = {
     title: "Edit Meeting",
+    description: "Leaders can update an existing sacrament meeting program.",
+    robots: { index: false, follow: false },
 };
 
 async function EditMeetingForm({ params }: { params: Promise<{ id: string }> }) {

@@ -3,12 +3,18 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { auth } from "./auth";
 import {
     addMeeting,
     deleteMeeting as deleteMeetingInDb,
     updateMeeting as updateMeetingInDb,
 } from "./meetings-db";
 import type { SacramentMeeting, SpeakerItem } from "./types";
+
+async function requireLeader(): Promise<void> {
+    const session = await auth();
+    if (!session) redirect("/login");
+}
 
 const FIELD_NAMES = [
     "date",
@@ -160,6 +166,7 @@ function validate(formData: FormData): ParseResult {
 }
 
 export async function createMeeting(_prevState: State, formData: FormData): Promise<State> {
+    await requireLeader();
     const parsed = validate(formData);
     if (!parsed.ok) return parsed.state;
 
@@ -179,6 +186,7 @@ export async function updateMeeting(
     _prevState: State,
     formData: FormData,
 ): Promise<State> {
+    await requireLeader();
     const parsed = validate(formData);
     if (!parsed.ok) return parsed.state;
 
@@ -204,6 +212,7 @@ export async function updateMeeting(
 }
 
 export async function deleteMeeting(id: number): Promise<void> {
+    await requireLeader();
     try {
         await deleteMeetingInDb(id);
     } catch (error) {
